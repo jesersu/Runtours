@@ -11,10 +11,13 @@ export const nav = [
   { label: "Precios", href: "#pricing" },
 ];
 
+export const statsIntro =
+  "Sumate a miles de personas que ya manejan su negocio desde acá";
+
 export const stats = [
-  { value: 14, suffix: "+ M", label: "proyectos publicados" },
-  { value: 36, suffix: "+ MM", label: "generados por creadores" },
-  { value: 200, suffix: "+", label: "países con clientes activos" },
+  { prefix: "+", value: 14, suffix: " M", label: "de proyectos publicados" },
+  { prefix: "+", value: 36, suffix: " MM$", label: "generados por creadores" },
+  { prefix: "+", value: 200, suffix: "", label: "países y territorios" },
 ];
 
 export const templates = [
@@ -24,6 +27,62 @@ export const templates = [
   { name: "Vivero", category: "Catálogo", src: "/media/templates/tpl-4.jpg" },
   { name: "Club", category: "Membresías", src: "/media/templates/tpl-5.jpg" },
   { name: "Estudio", category: "Portafolio", src: "/media/templates/tpl-6.jpg" },
+];
+
+/**
+ * Fake site previews for the hero marquee. Each one renders as a miniature
+ * website (chrome + nav + hero) rather than a bare photo — that framing is what
+ * makes the row read as "sites built here" instead of a stock gallery.
+ */
+export const siteCards = [
+  {
+    brand: "Arcilla Viva",
+    nav: ["Shop", "Studio"],
+    cta: "Cart (0)",
+    title: "Barro y forma",
+    theme: "cream" as const,
+    src: "/media/templates/tpl-1.jpg",
+  },
+  {
+    brand: "Cancha Norte",
+    nav: ["About", "Programs", "Coaches"],
+    cta: "Register",
+    title: "Verano en la cancha",
+    theme: "dark" as const,
+    src: "/media/templates/tpl-5.jpg",
+  },
+  {
+    brand: "Casa Preludio",
+    nav: ["Lessons", "Philosophy"],
+    cta: "Book",
+    title: "Estudio de piano",
+    theme: "light" as const,
+    src: "/media/templates/tpl-3.jpg",
+  },
+  {
+    brand: "Fold & Fern",
+    nav: ["Plants", "Care"],
+    cta: "Shop",
+    title: "Vivero urbano",
+    theme: "cream" as const,
+    src: "/media/templates/tpl-4.jpg",
+  },
+  {
+    brand: "Sharp Lane",
+    nav: ["Cuts", "Team"],
+    cta: "Turnos",
+    title: "Barbería de barrio",
+    theme: "dark" as const,
+    src: "/media/templates/tpl-2.jpg",
+  },
+  {
+    brand: "Atelier Nine",
+    nav: ["Work", "Contact"],
+    cta: "Hire",
+    title: "Estudio de diseño",
+    theme: "light" as const,
+    src: "/media/templates/tpl-6.jpg",
+  },
 ];
 
 export const features = [

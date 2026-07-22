@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
 import { nav } from "@/lib/content";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 
@@ -13,8 +12,11 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  // Header only gains its border and blur once the hero has started to leave.
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  // Over the video hero the bar is transparent with light text; once the page
+  // scrolls it flips to the solid light treatment used by every other section.
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 80));
+
+  const solid = scrolled || open;
 
   return (
     <motion.header
@@ -22,13 +24,16 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.1 }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open
-          ? "border-b border-line bg-paper/85 backdrop-blur-xl"
-          : "border-b border-transparent"
+        solid
+          ? "border-b border-line bg-paper/90 text-ink backdrop-blur-xl"
+          : "border-b border-transparent text-paper"
       }`}
     >
-      <Container className="flex h-[72px] items-center justify-between">
-        <Link href="/" className="text-lg font-semibold tracking-[-0.03em]">
+      <Container className="flex h-[76px] items-center justify-between">
+        <Link
+          href="/"
+          className="text-lg font-semibold tracking-[0.12em] uppercase"
+        >
           Estudio
         </Link>
 
@@ -37,22 +42,37 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="group relative text-sm text-ink-soft transition-colors hover:text-ink"
+              className={`group relative text-sm transition-colors ${
+                solid ? "text-ink-soft hover:text-ink" : "text-paper/85 hover:text-paper"
+              }`}
             >
               {item.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-ink transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
+              <span
+                className={`absolute -bottom-1 left-0 h-px w-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full ${
+                  solid ? "bg-ink" : "bg-paper"
+                }`}
+              />
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           <Link
             href="#login"
-            className="text-sm text-ink-soft transition-colors hover:text-ink"
+            className={`text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
+              solid ? "text-ink-soft hover:text-ink" : "text-paper/85 hover:text-paper"
+            }`}
           >
             Iniciar sesión
           </Link>
-          <Button href="#start">Comenzar</Button>
+          <Link
+            href="#start"
+            className={`inline-flex h-11 items-center rounded-sm px-7 text-xs font-semibold tracking-[0.1em] uppercase transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.04] active:scale-[0.98] ${
+              solid ? "bg-ink text-paper" : "bg-paper text-ink"
+            }`}
+          >
+            Empezar
+          </Link>
         </div>
 
         <button
@@ -63,14 +83,14 @@ export default function Header() {
           className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
         >
           <span
-            className={`h-px w-5 bg-ink transition-transform duration-300 ${
-              open ? "translate-y-[3px] rotate-45" : ""
-            }`}
+            className={`h-px w-6 transition-transform duration-300 ${
+              solid ? "bg-ink" : "bg-paper"
+            } ${open ? "translate-y-[3px] rotate-45" : ""}`}
           />
           <span
-            className={`h-px w-5 bg-ink transition-transform duration-300 ${
-              open ? "-translate-y-[3px] -rotate-45" : ""
-            }`}
+            className={`h-px w-6 transition-transform duration-300 ${
+              solid ? "bg-ink" : "bg-paper"
+            } ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
           />
         </button>
       </Container>
@@ -95,9 +115,13 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Button href="#start" size="lg" className="mt-6 w-full">
-                Comenzar
-              </Button>
+              <Link
+                href="#start"
+                onClick={() => setOpen(false)}
+                className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-sm bg-ink text-sm font-semibold tracking-[0.1em] text-paper uppercase"
+              >
+                Empezar
+              </Link>
             </Container>
           </motion.div>
         )}

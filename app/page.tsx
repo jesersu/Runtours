@@ -1,6 +1,5 @@
 import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
-import Stats from "@/components/sections/Stats";
 import FeatureGrid from "@/components/sections/FeatureGrid";
 import ToolsCarousel from "@/components/sections/ToolsCarousel";
 import TemplateShowcase from "@/components/sections/TemplateShowcase";
@@ -18,7 +17,6 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <Stats />
         <FeatureGrid />
         <ToolsCarousel />
         <TemplateShowcase />
